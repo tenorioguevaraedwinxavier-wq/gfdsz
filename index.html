@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Devocional · Iglesia ante la injusticia · Neón</title>
+  <!-- Font Awesome 6 para iconos decorativos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0b0f;
+      background-image: radial-gradient(circle at 25% 15%, #1a1040 5%, transparent 25%),
+                        radial-gradient(circle at 75% 80%, #0f2b3f 10%, transparent 30%),
+                        radial-gradient(circle at 15% 70%, #2e0f2e 8%, transparent 35%),
+                        radial-gradient(circle at 85% 20%, #1f103f 6%, transparent 28%);
+      font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1.2rem;
+      color: #e6e6fa;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Contenedor principal con efecto neón y vidrio oscuro */
+    .pagina-didactica {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(10, 8, 20, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background-image: linear-gradient(135deg, rgba(30, 10, 50, 0.7) 0%, rgba(5, 5, 25, 0.85) 70%);
+      border-radius: 3.5rem 1.8rem 3.5rem 1.8rem;
+      box-shadow: 0 0 40px rgba(180, 0, 255, 0.4), 0 0 80px rgba(0, 230, 250, 0.3), 0 25px 50px rgba(0,0,0,0.7);
+      padding: 2.8rem 2.5rem;
+      border: 1px solid rgba(0, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+      color: #f0eaff;
+    }
+
+    /* Bordes neón animados sutiles */
+    .pagina-didactica::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #ff00c8, #00e5ff, #b700ff, #00ffc3);
+      border-radius: inherit;
+      z-index: -2;
+      opacity: 0.7;
+      filter: blur(12px);
+    }
+
+    .pagina-didactica::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: #0c071a;
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    /* Decoraciones neón en esquinas */
+    .decoracion-esquina {
+      position: absolute;
+      font-size: 3.8rem;
+      color: rgba(255, 0, 200, 0.5);
+      text-shadow: 0 0 20px #ff00c8, 0 0 40px #b700ff;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .decoracion-top-left {
+      top: -10px;
+      left: -5px;
+      transform: rotate(20deg);
+    }
+    .decoracion-bottom-right {
+      bottom: -10px;
+      right: -5px;
+      transform: rotate(-20deg);
+      color: rgba(0, 230, 250, 0.6);
+      text-shadow: 0 0 25px #00e5ff, 0 0 45px #0088ff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 8px currentColor;
+    }
+
+    .titulo-principal {
+      font-size: 2.5rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-shadow: 0 0 20px #ff66f0, 0 0 40px #b24eff, 0 0 8px white;
+      border-bottom: 3px double #0ff;
+      padding-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .titulo-principal i {
+      filter: drop-shadow(0 0 12px #ff00c8) drop-shadow(0 0 20px cyan);
+    }
+
+    .subtitulo-esperanza {
+      text-align: center;
+      font-size: 1.7rem;
+      font-style: italic;
+      color: #b3ffff;
+      margin: 1rem 0 0.8rem;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      padding: 0.4rem 2.3rem;
+      border-radius: 50px;
+      margin-left: auto;
+      margin-right: auto;
+      width: fit-content;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5), 0 0 15px #ff00c8;
+      border: 1px solid #0ff;
+      text-shadow: 0 0 15px cyan;
+      position: relative;
+      z-index: 2;
+    }
+
+    .versiculo-clave {
+      background: rgba(20, 5, 40, 0.7);
+      backdrop-filter: blur(15px);
+      border-left: 8px solid #ff00c8;
+      padding: 1.3rem 2rem;
+      margin: 2rem 0 2.2rem;
+      font-size: 1.4rem;
+      font-style: italic;
+      text-align: center;
+      border-radius: 0 70px 70px 0;
+      color: #ffe8ff;
+      box-shadow: 0 0 35px rgba(255, 0, 200, 0.6), 0 0 20px #00e5ff;
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 0 10px #ff80df;
+    }
+
+    .versiculo-clave i {
+      color: #0ff;
+      text-shadow: 0 0 20px cyan;
+    }
+
+    .seccion {
+      margin: 2.5rem 0 1.8rem;
+      background: rgba(25, 10, 45, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 60px 20px 60px 20px;
+      padding: 1.7rem 2rem;
+      box-shadow: 0 0 30px rgba(200, 0, 255, 0.45), inset 0 0 20px rgba(0, 255, 255, 0.2);
+      border: 1px solid #cc00ff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .icono-titulo {
+      font-size: 2.3rem;
+      margin-right: 12px;
+      vertical-align: middle;
+      filter: drop-shadow(0 0 12px #ff00c8);
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin: 2rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px dashed #0ff;
+      padding-bottom: 0.5rem;
+      text-shadow: 0 0 18px #b700ff, 0 0 30px #00e5ff;
+      position: relative;
+      z-index: 2;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      color: #f0e0ff;
+      margin: 1.5rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 0 15px #ff66c4;
+    }
+
+    .lista-devocional {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .lista-devocional li {
+      background: rgba(5, 0, 20, 0.65);
+      backdrop-filter: blur(14px);
+      margin: 1.1rem 0;
+      padding: 1rem 1.6rem;
+      border-radius: 40px 15px 40px 15px;
+      box-shadow: 0 0 25px rgba(200, 0, 255, 0.5), 0 0 12px cyan;
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      font-size: 1.1rem;
+      border: 1px solid #ff00c8;
+      transition: all 0.3s ease;
+      color: #f8f0ff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lista-devocional li:hover {
+      transform: translateY(-5px);
+      background: rgba(30, 0, 50, 0.75);
+      border-color: #0ff;
+      box-shadow: 0 0 45px #ff00c8, 0 0 30px #00e5ff;
+    }
+
+    .numero-neon {
+      font-size: 2rem;
+      font-weight: bold;
+      min-width: 2.5rem;
+      text-align: center;
+      color: #0ff;
+      text-shadow: 0 0 20px cyan, 0 0 35px #0088ff;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      width: 2.8rem;
+      height: 2.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .escritura {
+      font-family: 'Georgia', serif;
+      color: #0ff;
+      font-weight: bold;
+      margin-left: 0.3rem;
+      text-shadow: 0 0 12px cyan, 0 0 25px #0088ff;
+      background: rgba(0,0,0,0.4);
+      padding: 0 5px;
+      border-radius: 6px;
+    }
+
+    .bloque-cristo {
+      background: linear-gradient(135deg, rgba(60, 0, 80, 0.7), rgba(0, 30, 70, 0.75));
+      border: 1px solid #ff44ff;
+      border-radius: 35px 85px 35px 85px;
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 0 55px rgba(255, 0, 200, 0.6), 0 0 30px #0055ff;
+      backdrop-filter: blur(12px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .reflexion-final {
+      background: rgba(20, 0, 40, 0.7);
+      backdrop-filter: blur(15px);
+      border-radius: 45px 12px 45px 12px;
+      padding: 2rem;
+      font-style: italic;
+      border: 1px solid #0ff;
+      margin: 2.5rem 0 1.2rem;
+      font-size: 1.1rem;
+      text-align: center;
+      box-shadow: 0 0 45px #b700ff, 0 0 25px cyan;
+      text-shadow: 0 0 8px #ddd;
+      position: relative;
+      z-index: 2;
+    }
+
+    .preguntas-box {
+      background: rgba(10, 5, 30, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 50px 15px 50px 15px;
+      padding: 1.8rem;
+      margin: 2rem 0;
+      border: 1px solid #ff44ff;
+      box-shadow: 0 0 30px rgba(200, 0, 255, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .pregunta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin: 1.2rem 0;
+      font-size: 1.1rem;
+      color: #f0e0ff;
+      text-shadow: 0 0 6px #b0b0ff;
+    }
+
+    .pregunta-icono {
+      font-size: 1.8rem;
+      color: #ff66f0;
+      filter: drop-shadow(0 0 10px #ff00c8);
+      min-width: 2rem;
+    }
+
+    .firma-pastor {
+      margin-top: 2.8rem;
+      text-align: right;
+      font-weight: bold;
+      color: #ffffff;
+      background: rgba(80, 0, 100, 0.55);
+      backdrop-filter: blur(15px);
+      padding: 1rem 2rem;
+      border-radius: 35px 8px 35px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 1.2rem;
+      border: 1px solid #ff0aff;
+      box-shadow: 0 0 35px #ff00c8, 0 0 20px cyan;
+      text-shadow: 0 0 12px white;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hashtags {
+      margin-top: 1.2rem;
+      color: #b0f0ff;
+      font-size: 1rem;
+      word-break: break-word;
+      text-shadow: 0 0 10px #0ff;
+    }
+
+    hr {
+      border: 1px solid #ff00c8;
+      margin: 2.2rem 0 1.2rem;
+      opacity: 0.9;
+      box-shadow: 0 0 20px #ff00c8;
+    }
+
+    .seguidores-neon {
+      margin-top: 0.9rem;
+      font-size: 1rem;
+      color: #f0b3ff;
+      text-shadow: 0 0 12px #ff44ff;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .pagina-didactica {
+        padding: 1.8rem 1.2rem;
+      }
+      .titulo-principal {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina-didactica">
+    <!-- Esquinas decorativas neón -->
+    <div class="decoracion-esquina decoracion-top-left">✦</div>
+    <div class="decoracion-esquina decoracion-bottom-right">✧</div>
+
+    <!-- Título principal -->
+    <h1 class="titulo-principal">
+      <i class="fas fa-bible" style="color: #ff80df;"></i> 
+      📖 Devocional Teológico
+      <i class="fas fa-cross" style="color: #0ff;"></i>
+    </h1>
+    
+    <h2 style="text-align: center; border-bottom: none; justify-content: center; margin-top: 0.5rem; font-size: 1.9rem;">
+      ¿Cómo debe reaccionar la iglesia ante la injusticia y el desamor?
+    </h2>
+
+    <div class="subtitulo-esperanza">
+      🌿 Una comunidad transformada por el evangelio refleja el carácter de Cristo.
+    </div>
+
+    <!-- Versículo destacado -->
+    <div class="versiculo-clave">
+      <i class="fas fa-quote-left"></i> No seas vencido de lo malo, sino vence con el bien el mal. <i class="fas fa-quote-right"></i><br>
+      <span style="font-size: 1.2rem; display: block; margin-top: 10px; color: #0ff;">— Romanos 12:21</span>
+    </div>
+
+    <!-- Introducción -->
+    <div class="seccion">
+      <p style="font-size: 1.15rem;">Vivimos en un mundo marcado por la injusticia, la indiferencia y el egoísmo. Pero estas realidades también pueden manifestarse dentro de una comunidad cristiana cuando los creyentes descuidan el evangelio y permiten que el orgullo, el resentimiento o la falta de amor gobiernen sus relaciones. La pregunta es: <strong>¿cómo debe responder la iglesia de Cristo?</strong></p>
+    </div>
+
+    <!-- Contexto histórico -->
+    <h2><span class="icono-titulo">📜</span> Contexto histórico</h2>
+    <p>La carta a los Romanos fue escrita por el apóstol Pablo a una iglesia formada por judíos y gentiles, grupos que habían vivido profundas tensiones culturales y religiosas. Después de exponer la doctrina de la salvación por gracia (Romanos 1–11), Pablo muestra cómo esa verdad transforma la vida diaria (Romanos 12–16).</p>
+    <p>En Romanos 12, el apóstol enseña que una iglesia renovada por la misericordia de Dios no responde al mal con más mal, sino con un amor que refleja el carácter de Cristo.</p>
+
+    <!-- Contexto literario -->
+    <h2><span class="icono-titulo">📖</span> Contexto literario</h2>
+    <p>Romanos 12 marca el comienzo de la sección práctica de la carta. Pablo pasa de la doctrina a la vida cristiana. En este capítulo aparecen instrucciones como: Amar sin fingimiento, aborrecer lo malo, preferirse en honra unos a otros, llorar con los que lloran, no devolver mal por mal, procurar la paz y vencer el mal con el bien. Estas exhortaciones describen cómo debe vivir una iglesia que ha comprendido el evangelio.</p>
+
+    <!-- Contexto teológico -->
+    <h2><span class="icono-titulo">✝️</span> Contexto teológico</h2>
+    <p>La respuesta cristiana ante la injusticia no nace del carácter humano, sino de la obra del Espíritu Santo. El mundo responde con venganza, odio, violencia, indiferencia y división. Cristo respondió con verdad, justicia, misericordia, perdón y amor sacrificial. La iglesia está llamada a seguir el ejemplo de Cristo, quien sufrió injustamente sin devolver mal por mal (1 Pedro 2:21–23).</p>
+
+    <!-- ¿Cómo debe reaccionar la iglesia? -->
+    <h2 style="margin-top: 2.2rem;"><span class="icono-titulo">⛪</span> ¿Cómo debe reaccionar la iglesia ante la injusticia?</h2>
+    <ul class="lista-devocional">
+      <li>
+        <span class="numero-neon">1</span>
+        <div><strong>No ignorando el pecado</strong><br>El amor bíblico no encubre la maldad ni llama bueno a lo malo. La iglesia debe denunciar el pecado con fidelidad y humildad, buscando siempre la restauración del pecador.<br><span class="escritura">Efesios 5:11</span> — "No participéis en las obras infructuosas de las tinieblas, sino más bien reprendedlas."</div>
+      </li>
+      <li>
+        <span class="numero-neon">2</span>
+        <div><strong>Practicando la justicia de Dios</strong><br>La justicia bíblica implica defender al débil, actuar con integridad y tratar a todos con imparcialidad. La iglesia no debe permanecer indiferente frente al abuso, la opresión o la mentira.<br><span class="escritura">Miqueas 6:8</span> — "Hacer justicia, amar misericordia y humillarte ante tu Dios."</div>
+      </li>
+      <li>
+        <span class="numero-neon">3</span>
+        <div><strong>Respondiendo con amor</strong><br>El amor cristiano no es sentimentalismo; es una decisión de buscar el bien del prójimo, incluso cuando ha sido difícil. Una comunidad donde reina el amor refleja el evangelio de Cristo.<br><span class="escritura">Juan 13:35</span> — "En esto conocerán todos que sois mis discípulos, si tuviereis amor los unos con los otros."</div>
+      </li>
+      <li>
+        <span class="numero-neon">4</span>
+        <div><strong>Buscando la reconciliación</strong><br>Jesús enseñó que antes de ofrecer una ofrenda a Dios debemos procurar la reconciliación con el hermano (Mateo 5:23–24). La iglesia no debe alimentar divisiones, sino trabajar por la unidad basada en la verdad.</div>
+      </li>
+      <li>
+        <span class="numero-neon">5</span>
+        <div><strong>Confiando en la justicia de Dios</strong><br>No toda injusticia será corregida en esta vida, pero Dios juzgará con perfecta rectitud. Por eso el creyente puede dejar la venganza en las manos del Señor.<br><span class="escritura">Romanos 12:19</span> — "No os venguéis vosotros mismos... porque escrito está: Mía es la venganza, yo pagaré, dice el Señor."</div>
+      </li>
+    </ul>
+
+    <!-- Desamor dentro de la iglesia -->
+    <div class="bloque-cristo">
+      <h3 style="margin-top:0;"><span class="icono-titulo">💔</span> ¿Y qué ocurre cuando el desamor aparece dentro de la iglesia?</h3>
+      <p>Es una señal de que los creyentes necesitan volver al evangelio. Cuando una iglesia pierde el amor aparecen los conflictos, crecen las murmuraciones, desaparece el servicio humilde y el testimonio se debilita.</p>
+      <p>Por eso Jesús reprendió a la iglesia de Éfeso por haber dejado su primer amor <span class="escritura">(Apocalipsis 2:4–5)</span>. La solución no es abandonar la iglesia, sino arrepentirse, volver a Cristo y restaurar las relaciones conforme a su Palabra.</p>
+    </div>
+
+    <!-- Cristo: el modelo perfecto -->
+    <h2><span class="icono-titulo">✝️</span> Cristo: el modelo perfecto</h2>
+    <p>Jesús enfrentó la mayor injusticia de la historia. Fue condenado siendo inocente, rechazado por quienes debía salvar y crucificado por pecadores. Sin embargo, respondió con obediencia al Padre y amor por sus enemigos. En la cruz oró: <strong>"Padre, perdónalos, porque no saben lo que hacen."</strong> <span class="escritura">(Lucas 23:34)</span>.</p>
+    <p>La iglesia está llamada a imitar ese mismo espíritu: defender la verdad, practicar la justicia y amar con la gracia que ha recibido.</p>
+
+    <!-- Reflexión -->
+    <div class="reflexion-final">
+      <h3 style="margin-top:0; justify-content: center; text-shadow: 0 0 20px magenta;"><span class="icono-titulo">🌿</span> Reflexión</h3>
+      <p>La iglesia no puede combatir la injusticia usando las mismas armas del mundo. Está llamada a ser una comunidad donde la verdad y el amor caminan juntos. El evangelio no nos invita a tolerar el pecado ni a responder con odio, sino a confrontar el mal con fidelidad, buscar la restauración del hermano, cuidar al que sufre y confiar en la justicia perfecta de Dios. Cuando la iglesia vive de esta manera, se convierte en una luz en medio de una sociedad marcada por el egoísmo y el desamor, mostrando que Cristo sigue transformando corazones.</p>
+    </div>
+
+    <!-- Preguntas para reflexionar -->
+    <div class="preguntas-box">
+      <h3 style="margin-top:0; justify-content: center;"><span class="icono-titulo">🤔</span> Preguntas para reflexionar</h3>
+      <div class="pregunta-item">
+        <span class="pregunta-icono"><i class="fas fa-circle-question"></i></span>
+        <span>¿Estoy respondiendo a las injusticias con el carácter de Cristo o con el espíritu del mundo?</span>
+      </div>
+      <div class="pregunta-item">
+        <span class="pregunta-icono"><i class="fas fa-circle-question"></i></span>
+        <span>¿Mi manera de hablar y actuar promueve la paz y la reconciliación dentro de la iglesia?</span>
+      </div>
+      <div class="pregunta-item">
+        <span class="pregunta-icono"><i class="fas fa-circle-question"></i></span>
+        <span>¿Estoy dispuesto a confrontar el pecado con amor y humildad, buscando restaurar y no destruir?</span>
+      </div>
+      <div class="pregunta-item">
+        <span class="pregunta-icono"><i class="fas fa-circle-question"></i></span>
+        <span>¿Mi vida refleja el amor sacrificial de Cristo hacia creyentes e inconversos?</span>
+      </div>
+      <div class="pregunta-item">
+        <span class="pregunta-icono"><i class="fas fa-circle-question"></i></span>
+        <span>¿Cómo puedo ser un instrumento de justicia, misericordia y reconciliación en mi comunidad esta semana?</span>
+      </div>
+    </div>
+
+    <!-- Firma -->
+    <div class="firma-pastor">
+      <span>✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</span>
+      <span>🫶🏿 Lider del Ministerio Cristiano Internacional Policías 🚔 de Jesucristo Rey 👑</span>
+    </div>
+    <div class="hashtags">
+      <i class="fas fa-hashtag"></i> Devocional · Iglesia · Justicia · Amor · Reconciliación · Romanos12 · Evangelio · Cristo
+    </div>
+    <div class="seguidores-neon">
+      <i class="fas fa-users"></i> @seguidores
+    </div>
+    <hr>
+    <p style="text-align: center; font-size: 0.95rem; color: #bdb0ff; text-shadow: 0 0 12px #b700ff;">📖 Devocional Teológico · Una iglesia que refleja a Cristo vence el mal con el bien.</p>
+  </div>
+</body>
+</html>
